@@ -279,6 +279,7 @@ export function AdminDashboardClient({
   });
   const [sendingWaId, setSendingWaId] = useState<string | null>(null);
   const [bulkSending, setBulkSending] = useState(false);
+  const [bulkProgress, setBulkProgress] = useState<string | null>(null);
 
   const checkGowaStatus = async () => {
     setGowaStatus((prev) => ({ ...prev, loading: true }));
@@ -359,10 +360,15 @@ export function AdminDashboardClient({
   };
 
   const handleBulkRemindGowa = async () => {
-    if (metrics.unpaidInvoices.length === 0) return;
+    const targets = metrics.unpaidInvoices
+      .map((inv) => ({ inv, tenant: tenantMap.get(inv.tenantId) }))
+      .filter(
+        (item): item is { inv: Invoice; tenant: Tenant } => Boolean(item.tenant)
+      );
+    if (targets.length === 0) return;
     if (
       !window.confirm(
-        `Kirim pengingat WhatsApp otomatis via GOWA ke ${metrics.unpaidInvoices.length} penghuni yang belum lunas?`
+        `Kirim pengingat WhatsApp otomatis via GOWA ke ${targets.length} penghuni belum lunas?\n\nPesan dikirim bertahap dengan jeda acak 5–12 detik agar lebih aman dari pembatasan WhatsApp.`
       )
     ) {
       return;
@@ -370,9 +376,9 @@ export function AdminDashboardClient({
     setBulkSending(true);
     let okCount = 0;
     let failCount = 0;
-    for (const inv of metrics.unpaidInvoices) {
-      const t = tenantMap.get(inv.tenantId);
-      if (!t) continue;
+    for (let i = 0; i < targets.length; i++) {
+      const { inv, tenant: t } = targets[i];
+      setBulkProgress(`Mengirim ${i + 1}/${targets.length}...`);
       const msg = buildReminderMessage({
         kosName: db.settings.name,
         tenantName: t.name,
@@ -387,8 +393,17 @@ export function AdminDashboardClient({
       const ok = await sendViaGowa(t.phone, msg, inv.id, true);
       if (ok) okCount++;
       else failCount++;
+
+      if (i < targets.length - 1) {
+        const delayMs = 5000 + Math.floor(Math.random() * 7001);
+        setBulkProgress(
+          `Jeda ${Math.round(delayMs / 1000)}d (${i + 1}/${targets.length})...`
+        );
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
     }
     setBulkSending(false);
+    setBulkProgress(null);
     showToast(
       `Pengingat massal selesai: ${okCount} terkirim, ${failCount} gagal.`
     );
@@ -1034,7 +1049,7 @@ export function AdminDashboardClient({
                       title="Kirim pengingat ke semua penghuni belum bayar melalui GOWA"
                     >
                       <Send className="h-3 w-3" />
-                      {bulkSending ? "Mengirim..." : "Blast GOWA"}
+                      {bulkSending ? bulkProgress ?? "Mengirim..." : "Blast GOWA"}
                     </button>
                   )}
                 </div>

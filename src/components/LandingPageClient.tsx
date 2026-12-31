@@ -387,7 +387,9 @@ export function LandingPageClient() {
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#7EC488]" />
                 <span className="tabular-nums">
-                  {roomStats.totalVacant > 0
+                  {roomStats.totalRooms === 0
+                    ? "Tanya ketersediaan kamar via WhatsApp"
+                    : roomStats.totalVacant > 0
                     ? `${roomStats.totalVacant} kamar siap huni dari ${roomStats.totalRooms}`
                     : `Seluruh ${roomStats.totalRooms} kamar sedang terisi`}
                 </span>
@@ -621,7 +623,9 @@ export function LandingPageClient() {
                     Best Value
                   </div>
                   <div className="absolute right-4 top-4 rounded-full bg-cream-warm/95 px-3 py-1 text-xs font-medium text-charcoal backdrop-blur-sm tabular-nums">
-                    {roomStats.vacantStandar > 0
+                    {roomStats.totalRooms === 0
+                      ? "Cek via WA"
+                      : roomStats.vacantStandar > 0
                       ? `${roomStats.vacantStandar} tersedia`
                       : "Penuh"}
                   </div>
@@ -693,7 +697,9 @@ export function LandingPageClient() {
                   className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                 />
                 <div className="absolute right-4 top-4 rounded-full bg-cream-warm/95 px-3 py-1 text-xs font-medium text-charcoal backdrop-blur-sm tabular-nums">
-                  {roomStats.vacantPremium > 0
+                  {roomStats.totalRooms === 0
+                    ? "Cek via WA"
+                    : roomStats.vacantPremium > 0
                     ? `${roomStats.vacantPremium} tersedia`
                     : "Penuh"}
                 </div>
@@ -788,7 +794,9 @@ export function LandingPageClient() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <span className="text-xs text-cream/55 tabular-nums">
-                  {roomStats.occupiedRooms}/{roomStats.totalRooms} kamar sedang terisi
+                  {roomStats.totalRooms === 0
+                    ? "Belum ada data kamar"
+                    : `${roomStats.occupiedRooms}/${roomStats.totalRooms} kamar sedang terisi`}
                 </span>
               </div>
             </SpotlightCard>

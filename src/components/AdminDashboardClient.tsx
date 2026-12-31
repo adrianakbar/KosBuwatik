@@ -1179,7 +1179,7 @@ export function AdminDashboardClient({
                             </span>
                           </div>
                           <p className="mt-0.5 text-xs text-charcoal-muted tabular-nums">
-                            {r.type} · {formatRupiah(r.price)}/bln
+                            {formatRupiah(r.price)}/bln
                           </p>
                         </div>
                         <RoomStatusBadge status={r.status} />
@@ -1777,33 +1777,19 @@ export function AdminDashboardClient({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Tarif Standar / bulan (Rp)
+                    Tarif Kamar / bulan (Rp)
                   </label>
                   <input
                     type="number"
                     value={draft.standarPrice}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
                       setDraft({
                         ...draft,
-                        standarPrice: Number(e.target.value),
-                      })
-                    }
-                    className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm tabular-nums focus:border-terracotta focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-charcoal mb-1">
-                    Tarif Premium / bulan (Rp)
-                  </label>
-                  <input
-                    type="number"
-                    value={draft.premiumPrice}
-                    onChange={(e) =>
-                      setDraft({
-                        ...draft,
-                        premiumPrice: Number(e.target.value),
-                      })
-                    }
+                        standarPrice: val,
+                        premiumPrice: val,
+                      });
+                    }}
                     className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm tabular-nums focus:border-terracotta focus:outline-none"
                   />
                 </div>
@@ -2131,7 +2117,6 @@ export function AdminDashboardClient({
       {addRoomOpen && (
         <AddRoomModal
           standarPrice={db.settings.standarPrice}
-          premiumPrice={db.settings.premiumPrice}
           onClose={() => setAddRoomOpen(false)}
           onSave={(data) => {
             addRoom(data);

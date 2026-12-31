@@ -48,8 +48,8 @@ CREATE TABLE IF NOT EXISTS kos_settings (
   wifi_name TEXT NOT NULL,
   wifi_password TEXT NOT NULL,
   due_day INTEGER NOT NULL DEFAULT 10,
-  standar_price INTEGER NOT NULL DEFAULT 500000,
-  premium_price INTEGER NOT NULL DEFAULT 850000,
+  standar_price INTEGER NOT NULL DEFAULT 550000,
+  premium_price INTEGER NOT NULL DEFAULT 550000,
   admin_pin_hash TEXT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

@@ -51,12 +51,12 @@ const DEFAULT_SUMMARY: PublicSummary = {
     "Jl. Mahakam No.13, Lingkungan Cuking Rw., Mojopanggung, Kec. Giri, Kabupaten Banyuwangi, Jawa Timur 68425",
   whatsapp: "6285172252910",
   dueDay: 10,
-  standarPrice: 500000,
-  premiumPrice: 850000,
-  totalRooms: 10,
-  occupiedRooms: 8,
-  vacantStandar: 1,
-  vacantPremium: 1,
+  standarPrice: 550000,
+  premiumPrice: 550000,
+  totalRooms: 0,
+  occupiedRooms: 0,
+  vacantStandar: 0,
+  vacantPremium: 0,
   pendingCount: 0,
 };
 
@@ -79,7 +79,7 @@ const FACILITY_SPACES: FacilitySpace[] = [
       "Kasur empuk dengan sprei bersih",
       "Lemari pakaian & meja belajar",
       "Kamar mandi dalam pribadi",
-      "Kipas angin (Standar) atau AC (Premium)",
+      "Kipas angin & ventilasi baik",
       "WiFi kencang & cermin dinding",
     ],
     image: "/images/kamar.jpg",
@@ -287,11 +287,7 @@ export function LandingPageClient() {
   );
   const waStandar = buildWhatsAppLink(
     summary.whatsapp,
-    "Halo, saya tertarik kamar Standar Kos Buwatik."
-  );
-  const waPremium = buildWhatsAppLink(
-    summary.whatsapp,
-    "Halo, saya tertarik kamar Premium Kos Buwatik."
+    "Halo, saya tertarik memesan kamar di Kos Buwatik."
   );
 
   const scrollTesti = (dir: -1 | 1) => {
@@ -585,17 +581,16 @@ export function LandingPageClient() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-xl">
               <h2 className="font-serif text-3xl font-medium tracking-[-0.015em] text-charcoal sm:text-4xl lg:text-[2.75rem]">
-                Pilih kamar sesuai kebutuhan Anda.
+                Satu tipe kamar, harga transparan.
               </h2>
               <p className="mt-3 text-base text-charcoal-muted">
-                Harga transparan per bulan dengan listrik token terpisah.
+                Tarif bulanan tetap dengan listrik token terpisah.
                 Ketersediaan kamar diperbarui langsung dari panel pengelola.
               </p>
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2">
-            {/* Standar — Best Value */}
+          <div className="mt-12 mx-auto max-w-4xl">
             <GlareHover
               width="100%"
               height="100%"
@@ -603,7 +598,7 @@ export function LandingPageClient() {
               background="transparent"
               borderColor="transparent"
               glareColor="#C9963B"
-              glareOpacity={0.18}
+              glareOpacity={0.16}
               glareSize={260}
               className="rounded-3xl"
             >
@@ -611,33 +606,30 @@ export function LandingPageClient() {
                 theme="light"
                 spotlightColor="rgba(158, 61, 0, 0.14)"
                 borderGlow={0.75}
-                className="flex h-full flex-col overflow-hidden rounded-3xl border-2 border-terracotta/85 bg-cream-warm shadow-lifted"
+                className="grid grid-cols-1 overflow-hidden rounded-3xl border-2 border-terracotta/85 bg-cream-warm shadow-lifted md:grid-cols-12"
               >
-                <div className="relative h-56 overflow-hidden">
+                <div className="relative h-60 md:h-auto md:col-span-5 overflow-hidden">
                   <img
                     src="/images/kamar.jpg"
-                    alt="Kamar Standar Kos Buwatik"
+                    alt="Kamar Kos Buwatik"
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
-                  <div className="absolute left-4 top-4 rounded-full bg-terracotta px-3.5 py-1 text-xs font-semibold text-white shadow-sm">
-                    Best Value
-                  </div>
                   <div className="absolute right-4 top-4 rounded-full bg-cream-warm/95 px-3 py-1 text-xs font-medium text-charcoal backdrop-blur-sm tabular-nums">
                     {roomStats.totalRooms === 0
                       ? "Cek via WA"
-                      : roomStats.vacantStandar > 0
-                      ? `${roomStats.vacantStandar} tersedia`
+                      : roomStats.totalVacant > 0
+                      ? `${roomStats.totalVacant} tersedia`
                       : "Penuh"}
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col p-7 sm:p-8">
+                <div className="flex flex-col p-7 sm:p-9 md:col-span-7">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="font-serif text-2xl font-medium text-charcoal">
-                      Standar
+                      Kamar Kos Buwatik
                     </h3>
                     <span className="text-xs font-medium text-charcoal-muted">
-                      Kipas Angin
+                      Kipas Angin · KM Dalam
                     </span>
                   </div>
 
@@ -656,7 +648,7 @@ export function LandingPageClient() {
                     Listrik token terpisah · Jatuh tempo tgl {summary.dueDay}
                   </p>
 
-                  <ul className="mt-6 flex-1 space-y-2.5 border-t border-line pt-6 text-sm text-charcoal">
+                  <ul className="mt-6 flex-1 space-y-2.5 border-t border-line pt-6 text-sm text-charcoal sm:grid sm:grid-cols-2 sm:gap-x-4 sm:space-y-0 sm:gap-y-2.5">
                     {[
                       "Kasur, lemari, & meja belajar",
                       "Kamar mandi dalam pribadi",
@@ -676,89 +668,16 @@ export function LandingPageClient() {
                     rel="noreferrer"
                     className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3.5 text-sm font-semibold text-white hover:bg-terracotta-light transition-colors shadow-terracotta"
                   >
-                    Pesan Kamar Standar
+                    Pesan Kamar via WhatsApp
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
               </SpotlightCard>
             </GlareHover>
-
-            {/* Premium */}
-            <SpotlightCard
-              theme="light"
-              spotlightColor="rgba(158, 61, 0, 0.12)"
-              borderGlow={0.55}
-              className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-cream-warm shadow-soft"
-            >
-              <div className="relative h-56 overflow-hidden">
-                <img
-                  src="/images/kamar.jpg"
-                  alt="Kamar Premium Kos Buwatik"
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute right-4 top-4 rounded-full bg-cream-warm/95 px-3 py-1 text-xs font-medium text-charcoal backdrop-blur-sm tabular-nums">
-                  {roomStats.totalRooms === 0
-                    ? "Cek via WA"
-                    : roomStats.vacantPremium > 0
-                    ? `${roomStats.vacantPremium} tersedia`
-                    : "Penuh"}
-                </div>
-              </div>
-
-              <div className="flex flex-1 flex-col p-7 sm:p-8">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-serif text-2xl font-medium text-charcoal">
-                    Premium
-                  </h3>
-                  <span className="text-xs font-medium text-charcoal-muted">
-                    Air Conditioner (AC)
-                  </span>
-                </div>
-
-                <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="font-serif text-4xl font-semibold text-charcoal tabular-nums">
-                    <CountUp
-                      to={summary.premiumPrice}
-                      prefix="Rp"
-                      separator="."
-                      duration={0.9}
-                    />
-                  </span>
-                  <span className="text-sm text-charcoal-muted">/ bulan</span>
-                </div>
-                <p className="mt-1 text-xs text-charcoal-subtle">
-                  Listrik token terpisah · Jatuh tempo tgl {summary.dueDay}
-                </p>
-
-                <ul className="mt-6 flex-1 space-y-2.5 border-t border-line pt-6 text-sm text-charcoal">
-                  {[
-                    "Kasur, lemari, & meja belajar",
-                    "Kamar mandi dalam pribadi",
-                    "AC dingin terawat",
-                    "Akses WiFi & dapur bersama",
-                  ].map((it) => (
-                    <li key={it} className="flex items-center gap-2.5">
-                      <Check className="h-4 w-4 text-sage shrink-0" />
-                      <span>{it}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href={waPremium}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3.5 text-sm font-semibold text-white hover:bg-charcoal-soft transition-colors"
-                >
-                  Pesan Kamar Premium
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-            </SpotlightCard>
           </div>
           <p className="mt-5 text-center text-xs text-charcoal-subtle">
-            Tarif standar mulai {formatRupiah(summary.standarPrice)} / bulan
-            · Listrik token dikelola mandiri tiap kamar.
+            Tarif tetap {formatRupiah(summary.standarPrice)} / bulan · Listrik
+            token dikelola mandiri tiap kamar.
           </p>
         </section>
 

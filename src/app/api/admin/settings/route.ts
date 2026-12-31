@@ -28,7 +28,7 @@ export async function PUT(req: NextRequest) {
   const wifiPassword = String(body.wifiPassword ?? cur.wifi_password).trim();
   const dueDay = Math.max(1, Math.min(28, Number(body.dueDay ?? cur.due_day)));
   const standarPrice = Math.max(0, Number(body.standarPrice ?? cur.standar_price));
-  const premiumPrice = Math.max(0, Number(body.premiumPrice ?? cur.premium_price));
+  const premiumPrice = standarPrice;
   const newPin = String(body.adminPin ?? "").trim();
   const pinHash = newPin ? hashPin(newPin) : String(cur.admin_pin_hash);
 
@@ -63,16 +63,7 @@ export async function PUT(req: NextRequest) {
     );
 
     if (body.standarPrice !== undefined) {
-      await client.query(
-        "UPDATE kos_rooms SET price = $1 WHERE type = 'Standar'",
-        [standarPrice]
-      );
-    }
-    if (body.premiumPrice !== undefined) {
-      await client.query(
-        "UPDATE kos_rooms SET price = $1 WHERE type = 'Premium'",
-        [premiumPrice]
-      );
+      await client.query("UPDATE kos_rooms SET price = $1", [standarPrice]);
     }
 
     await client.query("COMMIT");

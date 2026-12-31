@@ -392,12 +392,10 @@ export function TenantModal({
 /* ── Add Room Modal ── */
 export function AddRoomModal({
   standarPrice,
-  premiumPrice,
   onClose,
   onSave,
 }: {
   standarPrice: number;
-  premiumPrice: number;
   onClose: () => void;
   onSave: (data: {
     code: string;
@@ -409,14 +407,8 @@ export function AddRoomModal({
 }) {
   const [code, setCode] = useState("");
   const [floor, setFloor] = useState(1);
-  const [type, setType] = useState<RoomType>("Standar");
   const [price, setPrice] = useState(standarPrice);
   const [notes, setNotes] = useState("");
-
-  const handleTypeChange = (next: RoomType) => {
-    setType(next);
-    setPrice(next === "Premium" ? premiumPrice : standarPrice);
-  };
 
   return (
     <div
@@ -443,7 +435,7 @@ export function AddRoomModal({
           onSubmit={(e) => {
             e.preventDefault();
             if (!code.trim()) return;
-            onSave({ code, floor, type, price, notes });
+            onSave({ code, floor, type: "Standar", price, notes });
           }}
           className="mt-5 space-y-3.5"
         >
@@ -456,7 +448,7 @@ export function AddRoomModal({
                 type="text"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="A7 / B5"
+                placeholder="A1 / A2"
                 required
                 className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm uppercase focus:border-terracotta focus:outline-none"
               />
@@ -477,31 +469,16 @@ export function AddRoomModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-charcoal mb-1">
-                Tipe
-              </label>
-              <select
-                value={type}
-                onChange={(e) => handleTypeChange(e.target.value as RoomType)}
-                className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm focus:border-terracotta focus:outline-none"
-              >
-                <option value="Standar">Standar</option>
-                <option value="Premium">Premium</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-charcoal mb-1">
-                Tarif / bulan
-              </label>
-              <input
-                type="number"
-                value={price}
-                onChange={(e) => setPrice(Number(e.target.value))}
-                className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm tabular-nums focus:border-terracotta focus:outline-none"
-              />
-            </div>
+          <div>
+            <label className="block text-xs font-medium text-charcoal mb-1">
+              Tarif / bulan (Rp)
+            </label>
+            <input
+              type="number"
+              value={price}
+              onChange={(e) => setPrice(Number(e.target.value))}
+              className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm tabular-nums focus:border-terracotta focus:outline-none"
+            />
           </div>
 
           <div>

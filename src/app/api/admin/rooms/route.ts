@@ -24,14 +24,17 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
-  const type: RoomType = body.type === "Premium" ? "Premium" : "Standar";
+  const type: RoomType = "Standar";
   const floor = Math.max(1, Number(body.floor ?? 1));
-  const price = Math.max(0, Number(body.price ?? (type === "Premium" ? 850000 : 500000)));
+  const price = Math.max(0, Number(body.price ?? 550000));
   const notes = String(body.notes ?? "").trim();
-  const features =
-    type === "Premium"
-      ? ["AC", "KM Dalam", "Kasur & Lemari", "Meja Belajar", "WiFi"]
-      : ["Kipas Angin", "KM Dalam", "Kasur & Lemari", "Meja Belajar", "WiFi"];
+  const features = [
+    "Kipas Angin",
+    "KM Dalam",
+    "Kasur & Lemari",
+    "Meja Belajar",
+    "WiFi",
+  ];
 
   const pool = await ensureDb();
   const res = await pool.query(

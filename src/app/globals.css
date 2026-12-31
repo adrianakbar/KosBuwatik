@@ -6,13 +6,13 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light only;
-    background-color: #ffffff;
+    background-color: #faf7f2;
     scrollbar-color: rgba(158, 61, 0, 0.28) #faf7f2;
     scrollbar-width: thin;
   }
 
   body {
-    background-color: #ffffff;
+    background-color: #faf7f2;
     color: #211e1c;
     caret-color: #9e3d00;
   }

@@ -1,0 +1,18 @@
+services:
+  gowa:
+    image: aldinokemal2104/go-whatsapp-web-multidevice:latest
+    container_name: kosbuwatik-gowa
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - APP_BASIC_AUTH=${GOWA_BASIC_AUTH:-admin:GANTI_PASSWORD_KUAT}
+      - APP_OS=Kos Buwatik
+      - WHATSAPP_ACCOUNT_VALIDATION=true
+    volumes:
+      - gowa_storages:/app/storages
+      - gowa_statics:/app/statics
+
+volumes:
+  gowa_storages:
+  gowa_statics:

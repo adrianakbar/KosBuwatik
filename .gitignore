@@ -10,15 +10,11 @@ dist/
 Thumbs.db
 .idea/
 
-# local Next experiment (site deploys static root index.html)
+# Ignore legacy/raw local folders (site now deploys Next.js with compressed public/images/)
 mockup/
-public/
-src/
-components.json
-next.config.js
-next-env.d.ts
-postcss.config.js
-tailwind.config.ts
-tsconfig.json
-package.json
-package-lock.json
+public/assets/
+tsconfig.tsbuildinfo
+
+# Ignore local GOWA binary & WhatsApp session storage (contains auth state)
+services/gowa/
+

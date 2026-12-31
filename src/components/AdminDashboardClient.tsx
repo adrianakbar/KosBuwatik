@@ -784,8 +784,9 @@ export function AdminDashboardClient({
   ];
 
   return (
-    <div className="min-h-screen bg-cream text-charcoal pb-28 md:pb-20">
+    <div className="min-h-screen bg-cream text-charcoal pb-16 md:pb-20">
       <PortalNavbar
+        showHome={false}
         pendingCount={pendingVerificationInvoices.length}
         rightSlot={
           <button
@@ -794,13 +795,13 @@ export function AdminDashboardClient({
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-cream-warm px-3 py-1.5 text-xs font-medium text-charcoal-muted hover:text-danger transition-colors"
           >
             <LogOut className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Kunci</span>
+            <span>Kunci</span>
           </button>
         }
       />
 
       {toast && (
-        <div className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-medium text-white shadow-lifted flex items-center gap-2 whitespace-nowrap md:bottom-5">
+        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-medium text-white shadow-lifted flex items-center gap-2 whitespace-nowrap md:bottom-5">
           <CheckCircle2 className="h-4 w-4 text-[#7EC488]" />
           <span>{toast}</span>
         </div>

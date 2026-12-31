@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { PwaRegister } from "@/components/PwaRegister";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -48,6 +49,14 @@ export const metadata: Metadata = {
       "Kamar bersih, kamar mandi dalam, WiFi kencang, dan lokasi strategis di Mojopanggung, Banyuwangi.",
     images: ["/images/depan.jpg"],
   },
+  appleWebApp: {
+    capable: true,
+    title: "Kos Buwatik",
+    statusBarStyle: "default",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   icons: {
     icon: [
       { url: "/images/favicon.ico", sizes: "any" },
@@ -71,6 +80,7 @@ export default function RootLayout({
     >
       <body className="bg-cream text-charcoal font-sans antialiased overflow-x-hidden selection:bg-terracotta-soft selection:text-terracotta-dark">
         {children}
+        <PwaRegister />
       </body>
     </html>
   );

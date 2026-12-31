@@ -25,13 +25,11 @@ import {
   UserMinus,
   UserPlus,
   Wallet,
-  Wrench,
 } from "lucide-react";
 import CountUp from "@/components/reactbits/CountUp";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import { PortalNavbar } from "@/components/PortalNavbar";
 import {
-  ComplaintBadge,
   InvoiceBadge,
   RoomStatusBadge,
 } from "@/components/StatusBadge";
@@ -56,7 +54,6 @@ import {
 } from "@/lib/kos-format";
 import { INITIAL_DB } from "@/lib/kos-seed";
 import type {
-  ComplaintStatus,
   ExpenseCategory,
   Invoice,
   InvoiceStatus,
@@ -74,7 +71,6 @@ type AdminTab =
   | "kamar"
   | "tagihan"
   | "keuangan"
-  | "keluhan"
   | "pengaturan";
 
 const EMPTY_DB: KosDatabase = {
@@ -205,10 +201,6 @@ export function AdminDashboardClient({
   }) => void apiMutate("/api/admin/expenses", "POST", input);
   const deleteExpense = (expenseId: string) =>
     void apiMutate(`/api/admin/expenses/${expenseId}`, "DELETE");
-  const updateComplaint = (
-    complaintId: string,
-    patch: { status?: ComplaintStatus; managerNote?: string }
-  ) => void apiMutate(`/api/admin/complaints/${complaintId}`, "PATCH", patch);
   const exportJson = () => JSON.stringify(db, null, 2);
   const resetDemoData = async () => {
     const { ok } = await apiMutate("/api/admin/reset-demo", "POST");
@@ -231,7 +223,6 @@ export function AdminDashboardClient({
     "all"
   );
   const [invSearch, setInvSearch] = useState("");
-  const [cmpFilter, setCmpFilter] = useState<"all" | ComplaintStatus>("all");
 
   // Modals
   const [verifyTarget, setVerifyTarget] = useState<Invoice | null>(null);
@@ -439,11 +430,6 @@ export function AdminDashboardClient({
     [db.invoices]
   );
 
-  const openComplaintsCount = useMemo(
-    () => db.complaints.filter((c) => c.status !== "selesai").length,
-    [db.complaints]
-  );
-
   // KPI metrics for selected period
   const metrics = useMemo(() => {
     const totalRooms = db.rooms.length;
@@ -540,12 +526,6 @@ export function AdminDashboardClient({
       })
       .sort((a, b) => a.roomId.localeCompare(b.roomId));
   }, [db.invoices, period, invStatusFilter, invSearch, tenantMap]);
-
-  const filteredComplaints = useMemo(() => {
-    return db.complaints
-      .filter((c) => (cmpFilter === "all" ? true : c.status === cmpFilter))
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  }, [db.complaints, cmpFilter]);
 
   const buildWaReminderUrl = (inv: Invoice) => {
     const tenant = tenantMap.get(inv.tenantId);
@@ -774,12 +754,6 @@ export function AdminDashboardClient({
       badge: pendingVerificationInvoices.length,
     },
     { id: "keuangan", label: "Keuangan", icon: TrendingUp },
-    {
-      id: "keluhan",
-      label: "Keluhan",
-      icon: Wrench,
-      badge: openComplaintsCount,
-    },
     { id: "pengaturan", label: "Pengaturan", icon: Settings },
   ];
 
@@ -1759,117 +1733,6 @@ export function AdminDashboardClient({
                   )}
                 </div>
               </section>
-            </div>
-          </div>
-        )}
-
-        {/* ── TAB: KELUHAN ── */}
-        {tab === "keluhan" && (
-          <div className="space-y-5">
-            <div className="flex flex-wrap gap-2">
-              {(
-                [
-                  ["all", "Semua"],
-                  ["baru", "Baru"],
-                  ["diproses", "Diproses"],
-                  ["selesai", "Selesai"],
-                ] as const
-              ).map(([val, label]) => (
-                <button
-                  key={val}
-                  type="button"
-                  onClick={() => setCmpFilter(val)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
-                    cmpFilter === val
-                      ? "bg-terracotta text-white"
-                      : "bg-cream-sand text-charcoal-muted hover:text-charcoal"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-4">
-              {filteredComplaints.length === 0 ? (
-                <div className="rounded-3xl border border-line bg-cream-warm p-10 text-center text-sm text-charcoal-muted">
-                  Tidak ada laporan kendala pada filter ini.
-                </div>
-              ) : (
-                filteredComplaints.map((c) => {
-                  const t = tenantMap.get(c.tenantId);
-                  return (
-                    <article
-                      key={c.id}
-                      className="rounded-3xl border border-line bg-cream-warm p-5 sm:p-6 shadow-soft space-y-3"
-                    >
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
-                          <h3 className="font-serif text-lg font-medium text-charcoal">
-                            {c.title}
-                          </h3>
-                          <p className="text-xs text-charcoal-muted tabular-nums">
-                            Kamar {c.roomId} · {t?.name ?? "Penghuni"} ·{" "}
-                            {c.category} · {formatDateID(c.createdAt)}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <ComplaintBadge status={c.status} />
-                          <select
-                            value={c.status}
-                            onChange={(e) => {
-                              updateComplaint(c.id, {
-                                status: e.target.value as ComplaintStatus,
-                              });
-                              showToast("Status laporan diperbarui.");
-                            }}
-                            className="rounded-full border border-line bg-white px-3 py-1 text-xs font-medium focus:border-terracotta focus:outline-none"
-                          >
-                            <option value="baru">Baru</option>
-                            <option value="diproses">Diproses</option>
-                            <option value="selesai">Selesai</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      <p className="text-sm text-charcoal-muted">
-                        {c.description}
-                      </p>
-
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center pt-2 border-t border-line">
-                        <input
-                          type="text"
-                          defaultValue={c.managerNote ?? ""}
-                          placeholder="Tulis catatan tindak lanjut untuk penghuni..."
-                          onBlur={(e) => {
-                            if (e.target.value !== (c.managerNote ?? "")) {
-                              updateComplaint(c.id, {
-                                managerNote: e.target.value,
-                              });
-                              showToast("Catatan tindak lanjut disimpan.");
-                            }
-                          }}
-                          className="flex-1 rounded-xl border border-line bg-white px-3.5 py-2 text-xs focus:border-terracotta focus:outline-none"
-                        />
-                        {t && (
-                          <a
-                            href={buildWhatsAppLink(
-                              t.phone,
-                              `Halo ${t.name} (Kamar ${c.roomId}), terkait laporan "${c.title}": `
-                            )}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366]/15 px-3.5 py-2 text-xs font-semibold text-[#177A3B] hover:bg-[#25D366]/25"
-                          >
-                            <MessageCircle className="h-3.5 w-3.5" />
-                            Balas WA
-                          </a>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })
-              )}
             </div>
           </div>
         )}

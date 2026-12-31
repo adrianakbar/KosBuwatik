@@ -104,7 +104,7 @@ export function SiteHeader() {
       <div className="fixed left-4 top-4 z-40 lg:hidden">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-cream/90 px-3 py-1.5 shadow-soft backdrop-blur-lg"
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 shadow-soft"
         >
           <img
             src="/images/logo.png"
@@ -122,7 +122,7 @@ export function SiteHeader() {
         aria-label="Navigasi utama mobile"
         className="fixed inset-x-0 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-3 lg:hidden pointer-events-none"
       >
-        <div className="pointer-events-auto flex w-full max-w-[390px] items-center justify-between gap-0.5 rounded-full border border-line bg-cream-warm/94 p-1.5 shadow-lifted backdrop-blur-xl">
+        <div className="pointer-events-auto flex w-full max-w-[390px] items-center justify-between gap-0.5 rounded-full border border-line bg-white p-1.5 shadow-lifted">
           {MOBILE_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeId === item.id;

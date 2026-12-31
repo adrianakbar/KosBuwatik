@@ -19,7 +19,7 @@ export function PortalNavbar({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-cream/92 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line bg-white md:bg-cream/92 md:backdrop-blur-md">
         <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <Link
@@ -80,7 +80,7 @@ export function PortalNavbar({
           aria-label="Navigasi panel pengelola mobile"
           className="fixed inset-x-0 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-4 md:hidden pointer-events-none"
         >
-          <div className="pointer-events-auto flex w-full max-w-[260px] items-center justify-between gap-1 rounded-full border border-line bg-cream-warm/94 p-1.5 shadow-lifted backdrop-blur-xl">
+          <div className="pointer-events-auto flex w-full max-w-[260px] items-center justify-between gap-1 rounded-full border border-line bg-white p-1.5 shadow-lifted">
             <Link
               href="/"
               className="flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-xs font-semibold text-charcoal-muted hover:text-charcoal hover:bg-cream-sand transition-all"

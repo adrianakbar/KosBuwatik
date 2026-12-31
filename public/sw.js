@@ -1,4 +1,4 @@
-const CACHE_NAME = "kosbuwatik-v1";
+const CACHE_NAME = "kosbuwatik-v2";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE_URLS = [
   OFFLINE_URL,

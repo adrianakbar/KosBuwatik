@@ -5,13 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    color-scheme: light only;
+    background-color: #ffffff;
     scrollbar-color: rgba(158, 61, 0, 0.28) #faf7f2;
     scrollbar-width: thin;
   }
 
   body {
-    background-color: #faf7f2;
+    background-color: #ffffff;
     color: #211e1c;
     caret-color: #9e3d00;
   }

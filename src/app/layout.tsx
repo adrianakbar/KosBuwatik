@@ -68,6 +68,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#FFFFFF",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -78,8 +79,12 @@ export default function RootLayout({
       lang="id"
       className={`${playfair.variable} ${jakarta.variable} scroll-smooth`}
     >
-      <body className="bg-cream text-charcoal font-sans antialiased overflow-x-hidden selection:bg-terracotta-soft selection:text-terracotta-dark">
+      <body className="bg-white text-charcoal font-sans antialiased overflow-x-hidden selection:bg-terracotta-soft selection:text-terracotta-dark">
         {children}
+        <div
+          aria-hidden="true"
+          className="fixed inset-x-0 bottom-0 z-40 h-[env(safe-area-inset-bottom)] bg-white pointer-events-none lg:hidden"
+        />
         <PwaRegister />
       </body>
     </html>
